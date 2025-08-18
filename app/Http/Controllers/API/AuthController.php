@@ -41,6 +41,7 @@ class AuthController extends Controller
         $validated['mot_de_passe'] = Hash::make($validated['mot_de_passe']);
         $validated['role'] = 'patient'; // Par défaut
         $validated['statut'] = 'actif';
+        dd($validated);
 
         $utilisateur = Utilisateur::create($validated);
 
@@ -59,9 +60,10 @@ class AuthController extends Controller
      */
     public function login()
     {
-        $credentials = request(['email', 'password']);
+        $credentials = request(['email', 'mot_de_passe']);
 
         if (! $token = Auth::attempt($credentials)) {
+            // dd($credentials);
             return response()->json(['error' => 'Unauthorized'], 401);
         }
 
